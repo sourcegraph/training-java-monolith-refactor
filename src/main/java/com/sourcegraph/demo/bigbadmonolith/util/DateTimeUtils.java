@@ -1,7 +1,7 @@
-
 package com.sourcegraph.demo.bigbadmonolith.util;
 
 import org.joda.time.DateTime;
+import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
 import org.joda.time.format.DateTimeFormat;
 import org.joda.time.format.DateTimeFormatter;
@@ -65,7 +65,7 @@ public class DateTimeUtils {
     public static String formatForDisplay(DateTime dateTime) {
         Objects.requireNonNull(dateTime, "DateTime cannot be null");
 
-        return dateTime.toString(LEGACY_DATE_FORMATTER);
+        return dateTime.withZone(DateTimeZone.getDefault()).toString(LEGACY_DATE_FORMATTER);
     }
 
     public static LocalDate getCurrentDateAndLog() {
