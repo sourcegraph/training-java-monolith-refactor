@@ -20,3 +20,4 @@ flowchart TD
 
     Service -.->|Opera sobre| Entity[Camada Entity: User, Customer, BillingCategory, BillableHour]
     DAO -.->|Mapeia e persiste| Entity
+```

@@ -59,4 +59,8 @@ No âmbito da Função 1 (Analista de Engenharia Reversa e Arquitetura), a imple
 
 ## 5. Riscos, mitigação e critérios de aceite
 
-- **Risco de regressão funcional ou de ambiente:** alterações em conexões,
+- **Risco de regressão funcional ou de ambiente:** alterações em conexões,## 5. Riscos, mitigação e critérios de aceite
+
+- **Risco de regressão funcional ou de ambiente:** alterações em conexões, regras de negócio, rotas/JSPs ou formatação de datas podem quebrar fluxos legados ou a inicialização no Open Liberty. Mitigação: avançar em etapas pequenas, preservar assinaturas e contratos compatíveis durante a transição, validar com `.\gradlew.bat build` e revisar as mudanças antes do merge na `main`.
+- **Risco de conflito entre branches:** como cada frente atua em camadas específicas (`util`, serviços, persistência/DAO, camada web MVC e testes), alterações sobrepostas ou fora do escopo podem gerar conflitos. Mitigação: manter o escopo delimitado por camada, atualizar a branch com a base mais recente e alinhar a ordem de integração.
+- **Critérios de aceite da Função 1:** documentação arquitetural (`DIAGNOSTICO_ARQUITETURA.md`, `DIAGRAMA_AS_IS.md`, `DIAGRAMA_TO_BE.md` e `PLANO_MODERNIZACAO.md`) consistente e com blocos válidos, `DateTimeUtils` refatorado sem regressão de build (`.\gradlew.bat build` com `BUILD SUCCESSFUL`) e PR aberto e revisado para integração na `main`.

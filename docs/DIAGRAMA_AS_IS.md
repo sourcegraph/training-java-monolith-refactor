@@ -26,3 +26,4 @@ flowchart TD
 
     DAO -.->|Usa e preenche| Entity[Camada Entity: User, Customer, BillingCategory, BillableHour]
     BillingService -.->|Manipula| Entity
+```
